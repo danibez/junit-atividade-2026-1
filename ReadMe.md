@@ -1,51 +1,70 @@
-# Atividade Banco
+# Atividade Prática — Testes Unitários com JUnit
 
-## Objetivo:
+## Enunciado
 
-Você irá desenvolver os testes da classe ContaBancaria, que terá como funcionalidades principais:
+Nesta atividade, deverá ser criada uma suíte de testes unitários para o sistema de cadastro de alunos disponibilizado. O projeto já possui as classes principais responsáveis por representar o aluno, calcular média, determinar situação acadêmica e gerenciar o cadastro.
 
-- Depositar: Adicionar um valor ao saldo da conta.
-- Sacar: Subtrair um valor do saldo, desde que haja saldo suficiente.
-- Consultar Saldo: Retornar o saldo atual da conta.
+O objetivo da atividade é praticar a escrita de testes com JUnit, validando tanto os comportamentos esperados do sistema quanto os cenários de erro.
 
-Além disso, o sistema deve possuir um estado que determina se o banco está ativo ou inativo. Quando o banco estiver inativo, as operações de depósito, saque e consulta de saldo devem ser bloqueadas.
+Cada equipe deverá analisar o código fornecido e implementar testes unitários para verificar se o sistema está funcionando corretamente.
 
-Para garantir que o sistema se comporta adequadamente, será necessário desenvolver uma bateria de testes utilizando JUnit. Esses testes irão verificar:
+## O que deve ser testado
 
-- Se as operações de depósito, saque e consulta funcionam corretamente quando o banco está ativo.
-- Se o sistema bloqueia corretamente as operações quando o banco está inativo.
-- Se as anotações do JUnit, como @BeforeAll e @AfterAll, e os métodos de asserção, como assertEquals, assertTrue, assertFalse, assumeTrue, e assumeFalse, estão sendo usados corretamente.
+Os testes devem cobrir, no mínimo, os seguintes comportamentos:
 
-## Requisitos:
+### Cadastro de aluno
+Deve existir teste verificando se um aluno é adicionado corretamente ao cadastro.
 
-Utilize as anotações:
+### Quantidade de alunos cadastrados
+Deve existir teste verificando se a quantidade total de alunos cadastrados está correta após inserções.
 
-- @BeforeAll: Para inicializar a classe ContaBancaria antes de cada teste.
-- @AfterAll: Para exibir uma mensagem de término ao final de cada teste.
-- @Test: Para definir os métodos de teste.
+### Busca de aluno existente
+Deve existir teste verificando se o sistema consegue identificar que um aluno já está cadastrado.
 
-Utilize os métodos de asserção:
+### Busca de aluno inexistente
+Deve existir teste verificando se o sistema informa corretamente quando um aluno não está cadastrado.
 
-- assertEquals: Para verificar se os valores das operações (depósito, saque, consulta de saldo) estão corretos.
-- assertTrue: Para garantir que as operações de depósito e saque estão sendo realizadas corretamente quando o banco está ativo.
-- assertFalse: Para garantir que o saldo não está negativo ou as operações falharam quando o banco não está ativo ou o saldo é insuficiente.
+### Cálculo da média
+Deve existir teste verificando se a média de um aluno é calculada corretamente.
 
-Utilize as funções:
+### Situação do aluno: aprovado
+Deve existir teste para um aluno cuja média resulte em aprovação.
 
-- assumeTrue: Para garantir que o teste só seja executado se o banco estiver ativo.
-- assumeFalse: Para garantir que o teste só seja executado se o banco estiver inativo.
+### Situação do aluno: recuperação
+Deve existir teste para um aluno cuja média resulte em recuperação.
 
-## Cenários para Teste:
+### Situação do aluno: reprovado
+Deve existir teste para um aluno cuja média resulte em reprovação.
 
-### Teste de Depósito:
+### Nome inválido
+Deve existir teste verificando que o sistema lança exceção ao tentar criar aluno com nome vazio.
 
-- Quando o banco está ativo, deve ser possível realizar um depósito e o saldo deve ser atualizado corretamente.
+### Nota inválida
+Deve existir teste verificando que o sistema lança exceção ao tentar criar aluno com nota fora do intervalo permitido.
 
-### Teste de Saque:
+### Aluno não encontrado
+Deve existir teste verificando que o sistema lança exceção ao tentar consultar média ou situação de um aluno não cadastrado.
 
-- Quando o banco está ativo e há saldo suficiente, deve ser possível realizar um saque e o saldo deve ser reduzido corretamente.
-- Quando o saldo é insuficiente ou o banco está inativo, o saque não deve ser permitido.
+## Requisitos da atividade
 
-### Teste de Operações com o Banco Inativo:
+Nos testes implementados, devem ser utilizados obrigatoriamente os seguintes métodos de asserção do JUnit:
 
-- Quando o banco está inativo, qualquer tentativa de depósito, saque ou consulta de saldo deve falhar.
+- `assertEquals`
+- `assertTrue`
+- `assertFalse`
+- `assertThrows`
+
+A atividade deve demonstrar o uso correto desses quatro tipos de verificação.
+
+## Entrega esperada
+
+A equipe deverá entregar:
+
+- a classe de testes implementada;
+- os métodos de teste com nomes coerentes;
+- o arquivo de entrada utilizado nos testes, quando necessário;
+- o projeto funcionando corretamente com execução dos testes sem erros.
+
+## Observações
+
+Os testes devem ser objetivos, independentes entre si e escritos de forma organizada. Não basta apenas executar o sistema manualmente; é necessário validar o comportamento por meio de testes automatizados com JUnit.
